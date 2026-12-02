@@ -1,3 +1,26 @@
 {
-  "relatorios": []
+  "relatorios": [
+    {
+      "id": "REL-2026-12-02-NE",
+      "radar": "Nordeste (Pneus)",
+      "data_execucao": "2026-12-02",
+      "horario_execucao": "09:12",
+      "status": "Com atualizações",
+      "qtd_atualizacoes": 4,
+      "resumo": "Varredura de teste em tempo real nos 9 Estados do Nordeste e CONFAZ. Identificadas 4 atualizações relevantes na janela recente: AL (INs de DF-e/CT-e/NF-e), MA (MP 565/2026 - dispensa de garantia em parcelamento de ICMS-ST), PB (Portaria 00235/2026 - UFR/PB vigente em 01/12) e BA (edital de transação ICMS até 18/12). CE, PE, PI, RN, SE e CONFAZ sem alterações materiais para pneus/transporte.",
+      "atencao_paraiba": "Paraíba: Portaria nº 00235/2026/SEFAZ atualizou a UFR/PB com efeitos a partir de 01/12/2026 (impacto baixo). Portaria nº 00251/2026/SEFAZ (efeitos em 01/12) trata apenas de pauta fiscal de bebidas (sem impacto). Logística/Transportadora na PB: sem nova alteração além do Decreto nº 49.129/2026 (CT-e OS) já publicado em 19/11/2026.",
+      "fontes_verificadas": "SEFAZ-PB, SEFAZ-AL, SEFAZ-BA, SEFAZ-CE, SEFAZ-MA, SEFAZ-PE, SEFAZ-PI, SEFAZ-RN, SEFAZ-SE e CONFAZ/DOU"
+    },
+    {
+      "id": "REL-TESTE-2026-12-02",
+      "radar": "Nordeste (Pneus)",
+      "data_execucao": "2026-12-02",
+      "horario_execucao": "08:50",
+      "status": "Teste de Integração",
+      "qtd_atualizacoes": 1,
+      "resumo": "Execução de teste para validar a leitura automática da planilha do Google Drive pelo GitHub Actions e a atualização do portal Radar Fiscal Pneus.",
+      "atencao_paraiba": "Paraíba: item de teste inserido apenas para validação técnica.",
+      "fontes_verificadas": "Google Sheets -> GitHub Actions -> GitHub Pages"
+    }
+  ]
 }
