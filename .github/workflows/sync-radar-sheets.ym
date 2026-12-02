@@ -1,0 +1,91 @@
+name: Sincronizar Radar Fiscal (Google Sheets)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 18 * * 1-5' # 15h30 horário de Brasília (segunda a sexta)
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Baixar planilha e atualizar JSONs
+        run: |
+          python3 - << 'EOF'
+          import csv, io, json, os, urllib.request
+
+          SHEET_ID = "14SV0LZBpoVgvoJaOTPlMpUCzvBuwPVLg2Fk1gJf5lvo"
+
+          def fetch_sheet(tab_name):
+              url = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={tab_name}"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  text = resp.read().decode("utf-8-sig")
+              reader = csv.DictReader(io.StringIO(text))
+              rows = []
+              for row in reader:
+                  cleaned = {k.strip(): (v.strip() if isinstance(v, str) else v) for k, v in row.items() if k}
+                  if any(cleaned.values()):
+                      if "qtd_atualizacoes" in cleaned and cleaned["qtd_atualizacoes"].isdigit():
+                          cleaned["qtd_atualizacoes"] = int(cleaned["qtd_atualizacoes"])
+                      rows.append(cleaned)
+              return rows
+
+          def merge_json(filepath, new_rows, list_key=None):
+              existing = []
+              wrapper = None
+              if os.path.exists(filepath):
+                  with open(filepath, "r", encoding="utf-8") as f:
+                      data = json.load(f)
+                  if isinstance(data, list):
+                      existing = data
+                  elif isinstance(data, dict):
+                      wrapper = data
+                      for k in ([list_key] if list_key else []) + list(data.keys()):
+                          if k in data and isinstance(data[k], list):
+                              list_key = k
+                              existing = data[k]
+                              break
+
+              by_id = {}
+              ordered = []
+              for item in existing:
+                  item_id = item.get("id")
+                  if item_id:
+                      by_id[item_id] = item
+                  ordered.append(item)
+
+              for row in new_rows:
+                  row_id = row.get("id")
+                  if row_id and row_id in by_id:
+                      by_id[row_id].update(row)
+                  else:
+                      ordered.insert(0, row)
+                      if row_id:
+                          by_id[row_id] = row
+
+              output = ordered
+              if wrapper is not None and list_key:
+                  wrapper[list_key] = ordered
+                  output = wrapper
+
+              with open(filepath, "w", encoding="utf-8") as f:
+                  json.dump(output, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+
+          merge_json("atualizacoes.json", fetch_sheet("atualizacoes"), "atualizacoes")
+          merge_json("relatorios.json", fetch_sheet("relatorios"), "relatorios")
+          EOF
+
+      - name: Commit e push se houver alterações
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add atualizacoes.json relatorios.json
+          git diff --cached --quiet || (git commit -m "chore: atualiza Radar Fiscal via Google Sheets" && git push)
