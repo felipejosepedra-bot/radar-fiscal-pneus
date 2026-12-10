@@ -3,107 +3,355 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Central Fiscal Nordeste — Pneus & Logística</title>
+  <title>Central de Inteligência Fiscal — Nordeste</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; line-height: 1.5; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
-    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --box: #0f172a;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --badge-bg: #1e293b;
+      --alto: #ef4444;
+      --medio: #f59e0b;
+      --baixo: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 18px 60px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    h1 { font-size: 1.75rem; color: #f8fafc; margin-bottom: 6px; }
+
     .subtitle { color: var(--muted); font-size: 0.95rem; }
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-    select, input { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.8rem; }
-    .badge { background: #334155; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
-    .badge.uf { background: #0284c7; }
-    .badge.alto { background: #dc2626; }
-    .badge.medio { background: #d97706; }
-    .card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; font-size: 0.9rem; }
-    .box { background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid var(--border); }
-    a { color: var(--accent); }
-    .empty { text-align: center; color: var(--muted); padding: 40px; background: var(--card); border-radius: 10px; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    select, input[type="text"] {
+      background: #161f33;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"] { min-width: 250px; flex: 1; max-width: 420px; }
+
+    select:focus, input[type="text"]:focus { border-color: var(--accent); }
+
+    .stats {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .badge-uf { background: #1d4ed8; border-color: #2563eb; color: #fff; }
+    .badge-alto { background: rgba(239, 68, 68, 0.15); border-color: var(--alto); color: #fca5a5; }
+    .badge-medio { background: rgba(245, 158, 11, 0.15); border-color: var(--medio); color: #fcd34d; }
+    .badge-baixo { background: rgba(34, 197, 94, 0.15); border-color: var(--baixo); color: #86efac; }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .card-norma {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .box {
+      background: var(--box);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #94a3b8;
+      margin-bottom: 5px;
+    }
+
+    .detail-row {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      color: #d1d5db;
+    }
+
+    .detail-row strong { color: #f8fafc; }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .source-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border: 1px dashed #334155;
+      border-radius: 12px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Central de Inteligência Fiscal — Nordeste</h1>
-      <div class="subtitle">Monitoramento diário: Comércio de Pneus & Logística (AL, BA, CE, MA, PB, PE, PI, RN, SE)</div>
+      <p class="subtitle">Monitoramento diário: Comércio de Pneus &amp; Logística (AL, BA, CE, MA, PB, PE, PI, RN, SE)</p>
     </header>
 
-    <div class="filters">
-      <select id="ufFilter">
-        <option value="">Todos os Estados (NE)</option>
-        <option value="PB">Paraíba (PB)</option>
-        <option value="PE">Pernambuco (PE)</option>
-        <option value="CE">Ceará (CE)</option>
-        <option value="BA">Bahia (BA)</option>
-        <option value="RN">Rio Grande do Norte (RN)</option>
-        <option value="AL">Alagoas (AL)</option>
-        <option value="SE">Sergipe (SE)</option>
-        <option value="MA">Maranhão (MA)</option>
-        <option value="PI">Piauí (PI)</option>
-      </select>
-      <input type="text" id="searchInput" placeholder="Buscar por norma, NCM, tema..." />
+    <div class="meta-bar">
+      <div class="controls">
+        <select id="filtroEstado">
+          <option value="">Todos os Estados (NE)</option>
+          <option value="AL">AL - Alagoas</option>
+          <option value="BA">BA - Bahia</option>
+          <option value="CE">CE - Ceará</option>
+          <option value="MA">MA - Maranhão</option>
+          <option value="PB">PB - Paraíba</option>
+          <option value="PE">PE - Pernambuco</option>
+          <option value="PI">PI - Piauí</option>
+          <option value="RN">RN - Rio Grande do Norte</option>
+          <option value="SE">SE - Sergipe</option>
+        </select>
+
+        <select id="filtroImpacto">
+          <option value="">Todos os Impactos</option>
+          <option value="ALTO">Impacto ALTO</option>
+          <option value="MÉDIO">Impacto MÉDIO</option>
+          <option value="BAIXO">Impacto BAIXO</option>
+        </select>
+
+        <input type="text" id="buscaTexto" placeholder="Buscar por norma, tema, órgão, base legal..." />
+      </div>
+      <div class="stats" id="stats">Carregando atualizações...</div>
     </div>
 
-    <div id="lista"></div>
+    <div class="cards" id="listaCards"></div>
   </div>
 
   <script>
-    let dados = [];
-    async function carregar() {
-      try {
-        const res = await fetch('atualizacoes.json?t=' + Date.now());
-        const json = await res.json();
-        dados = (json.atualizacoes || []).reverse();
-        renderizar();
-      } catch (e) {
-        document.getElementById('lista').innerHTML = '<div class="empty">Nenhuma atualização carregada ainda.</div>';
-      }
+    let todasAtualizacoes = [];
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatarData(iso) {
+      if (!iso) return '-';
+      const partes = String(iso).split('-');
+      if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
+      return iso;
+    }
+
+    function classeImpacto(valor) {
+      const v = (valor || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (v.includes('ALTO')) return 'badge-alto';
+      if (v.includes('MEDIO')) return 'badge-medio';
+      return 'badge-baixo';
+    }
+
+    function normalizarTexto(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
     function renderizar() {
-      const uf = document.getElementById('ufFilter').value;
-      const termo = document.getElementById('searchInput').value.toLowerCase();
-      const filtrados = dados.filter(item => {
-        const matchUf = !uf || (item.uf && item.uf.includes(uf));
-        const matchTexto = !termo || JSON.stringify(item).toLowerCase().includes(termo);
-        return matchUf && matchTexto;
+      const uf = document.getElementById('filtroEstado').value;
+      const imp = document.getElementById('filtroImpacto').value;
+      const termo = normalizarTexto(document.getElementById('buscaTexto').value.trim());
+
+      const filtradas = todasAtualizacoes.filter(item => {
+        if (uf && (item.estado || '').toUpperCase() !== uf) return false;
+
+        if (imp) {
+          const impNorm = normalizarTexto(imp);
+          const p = normalizarTexto(item.impacto_pneus);
+          const l = normalizarTexto(item.impacto_logistica);
+          if (p !== impNorm && l !== impNorm) return false;
+        }
+
+        if (termo) {
+          const blob = normalizarTexto(Object.values(item).join(' '));
+          if (!blob.includes(termo)) return false;
+        }
+
+        return true;
       });
 
-      const container = document.getElementById('lista');
-      if (!filtrados.length) {
-        container.innerHTML = '<div class="empty">Nenhuma atualização fiscal material registrada para este filtro.</div>';
+      const stats = document.getElementById('stats');
+      const ultimaExec = todasAtualizacoes[0]?.data_execucao
+        ? ` • Última varredura: ${formatarData(todasAtualizacoes[0].data_execucao)}`
+        : '';
+      stats.textContent = `${filtradas.length} de ${todasAtualizacoes.length} registro(s)${ultimaExec}`;
+
+      const container = document.getElementById('listaCards');
+      if (!filtradas.length) {
+        container.innerHTML = '<div class="empty">Nenhuma atualização fiscal encontrada para o filtro selecionado.</div>';
         return;
       }
 
-      container.innerHTML = filtrados.map(item => `
-        <div class="card">
+      container.innerHTML = filtradas.map(item => `
+        <article class="card">
           <div class="badges">
-            ${(item.uf || []).map(u => `<span class="badge uf">${u}</span>`).join('')}
-            <span class="badge">${item.tipo || 'Ato'}</span>
-            <span class="badge">Pub: ${item.publicacao || '-'}</span>
-            ${item.vigencia ? `<span class="badge">Vigência: ${item.vigencia}</span>` : ''}
+            <span class="badge badge-uf">${esc(item.estado || 'NE')}</span>
+            <span class="badge">${esc(item.orgao_emissor || 'Órgão não informado')}</span>
+            <span class="badge">Pub: ${esc(formatarData(item.data_publicacao))}</span>
+            <span class="badge">Vigência: ${esc(formatarData(item.data_vigencia))}</span>
+            <span class="badge ${classeImpacto(item.impacto_pneus)}">Pneus: ${esc(item.impacto_pneus || '-')}</span>
+            <span class="badge ${classeImpacto(item.impacto_logistica)}">Logística: ${esc(item.impacto_logistica || '-')}</span>
           </div>
-          <h2>${item.titulo}</h2>
-          <p>${item.resumo}</p>
-          <div class="grid">
-            <div class="box"><strong>Antes:</strong><br>${item.antes || 'Não informado'}</div>
-            <div class="box"><strong>Depois:</strong><br>${item.depois || 'Não informado'}</div>
+
+          <h2 class="card-title">${esc(item.tema || 'Sem título')}</h2>
+          <p class="card-norma">${esc(item.norma || '')}${item.status_norma ? ' — ' + esc(item.status_norma) : ''}</p>
+
+          <div class="grid-2">
+            <div class="box">
+              <div class="box-label">Como era antes</div>
+              <div>${esc(item.como_era_antes || 'Não informado')}</div>
+            </div>
+            <div class="box">
+              <div class="box-label">O que mudou</div>
+              <div>${esc(item.o_que_mudou || 'Não informado')}</div>
+            </div>
           </div>
-          <p style="margin-top:12px;"><strong>Providências:</strong> ${item.providencias || '-'}</p>
-          <div>${(item.fontes || []).map(f => `<a href="${f.url}" target="_blank">${f.titulo || 'Fonte Oficial'}</a>`).join(' | ')}</div>
-        </div>
+
+          <div class="grid-2">
+            <div class="box">
+              <div class="box-label">Análise — Comércio de Pneus</div>
+              <div>${esc(item.analise_pneus || 'Sem impacto informado')}</div>
+            </div>
+            <div class="box">
+              <div class="box-label">Análise — Logística / Transporte</div>
+              <div>${esc(item.analise_logistica || 'Sem impacto informado')}</div>
+            </div>
+          </div>
+
+          <div class="detail-row"><strong>Providências / Ação recomendada:</strong> ${esc(item.acao_recomendada || '-')}</div>
+          <div class="detail-row"><strong>Risco:</strong> ${esc(item.risco || '-')}</div>
+
+          <div class="card-footer">
+            <span><strong>Base legal:</strong> ${esc(item.base_legal || '-')}</span>
+            ${item.link_fonte
+              ? `<a class="source-link" href="${esc(item.link_fonte)}" target="_blank" rel="noopener noreferrer">Acessar fonte oficial ↗</a>`
+              : ''}
+          </div>
+        </article>
       `).join('');
     }
 
-    document.getElementById('ufFilter').addEventListener('change', renderizar);
-    document.getElementById('searchInput').addEventListener('input', renderizar);
-    carregar();
+    async function carregarDados() {
+      try {
+        const resp = await fetch(`./atualizacoes.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('Falha ao carregar atualizacoes.json');
+        const data = await resp.json();
+        todasAtualizacoes = Array.isArray(data) ? data : (data.atualizacoes || []);
+        renderizar();
+      } catch (err) {
+        document.getElementById('stats').textContent = 'Erro ao carregar dados.';
+        document.getElementById('listaCards').innerHTML =
+          `<div class="empty">Não foi possível ler o arquivo <code>atualizacoes.json</code> (${esc(err.message)}).</div>`;
+      }
+    }
+
+    document.getElementById('filtroEstado').addEventListener('change', renderizar);
+    document.getElementById('filtroImpacto').addEventListener('change', renderizar);
+    document.getElementById('buscaTexto').addEventListener('input', renderizar);
+
+    carregarDados();
   </script>
 </body>
 </html>
