@@ -1,6 +1,17 @@
 {
   "relatorios": [
     {
+      "id": "REL-2026-12-11-FED",
+      "radar": "Federal (Pneus)",
+      "data_execucao": "2026-12-11",
+      "horario_execucao": "10:14",
+      "status": "Com atualizações",
+      "qtd_atualizacoes": 3,
+      "resumo": "Varredura federal, CONFAZ e Nordeste (janela 02/12 a 11/12/2026). Registradas 3 atualizações federais: Circular SECEX nº 121/2026 (redeterminação do antidumping de pneus agrícolas diagonais da China, impacto MÉDIO), Circular SECEX nº 120/2026 (encerramento da investigação sobre pneus agrícolas da Índia, sem direito) e Decreto nº 13.194/2026 (alterações no regulamento da CBS, impacto MÉDIO). A confirmar (CONFAZ): o Convênio ICMS nº 164/2026 (ST de pneumáticos, efeitos a partir de 01/01/2027), noticiado como publicado no Despacho CONFAZ nº 58 (DOU de 09/12/2026) pela 203ª reunião de 04/12/2026, só foi visto em fonte secundária; o texto oficial não pôde ser acessado, por isso não foi registrado como fato. Os Protocolos ICMS 129 a 153/2026 (Despacho CONFAZ nº 57, de 03/12/2026) não tratam de pneumáticos. Sem fato novo verificado sobre logística reversa (Resolução CONAMA 416) e sem atos novos confirmados em fonte oficial nos estados do Nordeste além dos já registrados em 02/12 (BA e MA com prazo até 18/12/2026). Inmetro e IPI/TIPI sem ato novo identificado para pneus.",
+      "atencao_paraiba": "Paraíba: nenhuma norma nova de SEFAZ-PB com impacto em pneus ou transporte foi confirmada no período; segue valendo a UFR/PB atualizada em 01/12/2026 (Portaria nº 00235/2026/SEFAZ).",
+      "fontes_verificadas": "DOU/Imprensa Nacional, MDIC/SECEX/DECOM, Planalto, CONFAZ (acesso direto indisponível; confirmação por fonte secundária), SEFAZ-PB e demais SEFAZ do Nordeste (busca), IBAMA/CONAMA, Inmetro"
+    },
+    {
       "id": "REL-2026-12-02-NE",
       "radar": "Nordeste (Pneus)",
       "data_execucao": "2026-12-02",
