@@ -1,6 +1,17 @@
 {
   "relatorios": [
     {
+      "id": "REL-2026-12-11-NACIONAL",
+      "radar": "Federal (Pneus)",
+      "data_execucao": "2026-12-11",
+      "horario_execucao": "10:19",
+      "status": "Sem atualizações",
+      "qtd_atualizacoes": 0,
+      "resumo": "REEXECUÇÃO MANUAL DE TESTE - COBERTURA PARCIAL (não é varredura completa). Janela: 11/11 a 11/12/2026. Esta execução NÃO adicionou registros em atualizacoes.json: as 3 atualizações federais do dia (Circulares SECEX 120 e 121/2026 e Decreto 13.194/2026) já constam em REL-2026-12-11-FED, publicado por outra sessão; esta execução as encontrou de forma independente apenas em fontes secundárias e não conseguiu confirmá-las em fonte oficial primária (DOU, Planalto, CONFAZ e portais de DF-e com acesso negado). A CONFIRMAR, só neste resumo: (1) Convênio ICMS nº 164/2026 / Despacho CONFAZ nº 58/2026 (ST de pneumáticos com efeitos em 01/01/2027, noticiado em fonte secundária): não confirmado; a lista de atos CONFAZ da SEF/MG não o menciona, o que não prova inexistência; páginas do CONFAZ inacessíveis. Se confirmado, impacto MUITO ALTO (ST de pneus: NCM/CEST, estoque, créditos, ERP). (2) Decreto 13.194/2026: vigência e alcance sobre pneus não confirmados em texto oficial. (3) Resolução CGIBS nº 23/2026 (altera o Regulamento do IBS; dispositivos com efeitos em 01/01/2027 e 01/01/2029), lida só em fonte secundária. (4) Ato Técnico Conjunto RFB/CGIBS nº 14/2026 (DOU 04/12) e NTs 2025.002 v1.60, 2026.011, 2026.010 e 2026.006: datas de homologação/produção não confirmadas; CT-e e MDF-e não verificados. (5) Imposto Seletivo (MP 1.399/2026): pneus e lubrificantes não constam nas fontes lidas; articulado e tramitação não confirmados. Fontes NÃO verificadas: DOU, Planalto, CONFAZ, Portais Nacionais NF-e/CT-e/MDF-e, SEFAZ das 27 UFs, ANP, ANTT, INMETRO, tribunais. Não é possível declarar ausência de alterações estaduais. Lubrificantes e logística: nenhum impacto material identificado nos achados lidos.",
+      "atencao_paraiba": "Paraíba: fontes da SEFAZ-PB não puderam ser consultadas nesta execução; nada a afirmar além do já registrado (Portaria nº 00235/2026/SEFAZ - UFR/PB em 01/12/2026). A CONFIRMAR em execução com acesso à fonte oficial.",
+      "fontes_verificadas": "Lidas: 2 PDFs oficiais do CGIBS (Res. 20 e 24/2026), Exposição de Motivos da MP 1.399/2026 (Planalto), base do Senado (cabeçalho do Decreto 13.194/2026) e lista de atos CONFAZ da SEF/MG. Demais achados em fontes secundárias. Não verificadas: DOU, CONFAZ, Portais de DF-e, SEFAZ das 27 UFs, ANP, ANTT, INMETRO, tribunais."
+    },
+    {
       "id": "REL-2026-12-11-FED",
       "radar": "Federal (Pneus)",
       "data_execucao": "2026-12-11",
