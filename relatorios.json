@@ -1,6 +1,17 @@
 {
   "relatorios": [
     {
+      "id": "REL-2026-12-14-NACIONAL",
+      "radar": "Federal (Pneus)",
+      "data_execucao": "2026-12-14",
+      "horario_execucao": "07:23",
+      "status": "Sem atualizações",
+      "qtd_atualizacoes": 0,
+      "resumo": "Varredura semanal (janela 11/12 a 14/12/2026) com COBERTURA PARCIAL: os portais oficiais (CONFAZ, MDIC/Gecex/SECEX/DECOM, Inmetro) não puderam ser acessados nesta execução (bloqueio de acesso da ferramenta de leitura), por isso nenhum item foi registrado em atualizacoes.json; só se registra o que é confirmado em fonte oficial. A CONFIRMAR, apenas neste resumo: (1) Convênio ICMS nº 164, de 04/12/2026 (203ª reunião do CONFAZ), noticiado em fonte secundária (COAD/substituicaotributaria.com, 09/12/2026): altera o Convênio ICMS 102/2017 (ST em operações interestaduais com pneumáticos, câmaras de ar e protetores de borracha) para retirar o Rio Grande do Sul da lista de estados signatários, após a denúncia do RS (Despacho CONFAZ nº 39/2026), com efeitos a partir de 01/01/2027. Essa leitura corrige a nota da varredura anterior, que apontava possível mudança de escopo da ST de pneumáticos: na fonte lida não há alteração de MVA, NCM ou CEST, só a saída do RS. Texto oficial, número do despacho de publicação e data no DOU não confirmados. (2) Convênios ICMS 87 e 90/2026 (CONFAZ, julho/2026: base de cálculo interestadual de pneus e câmaras de ar; saída de SP do convênio de ST de pneumáticos), noticiados em fonte secundária, já fora da janela e não confirmados em texto oficial. (3) Imposto Seletivo (MP 1.399/2026, DOU extra de 04/11/2026, efeitos a partir de 02/02/2027): no artigo de escritório de advocacia lido, os bens alcançados são veículos (exceto caminhões), embarcações, aeronaves, fumígenos, bebidas, bens minerais e concursos de prognósticos; pneus e lubrificantes não aparecem, mas o texto da MP não foi lido (conferir arts. 3º e anexos); nenhuma tramitação nova identificada na janela. (4) DF-e: título de fonte secundária indica NT 2026.005 v1.01 do CT-e com produção dos campos e regras do Simples Nacional em 14/12/2026; conteúdo e vigência não verificados nos portais nacionais. Sem achado sobre antidumping além do já registrado em 11/12 (Circulares SECEX 120 e 121/2026), IPI/TIPI, Inmetro, CONTRAN, logística reversa (CONAMA 416) ou estados do Nordeste, mas a ausência não está confirmada, pois as fontes oficiais não foram lidas.",
+      "atencao_paraiba": "Paraíba: nenhuma norma nova da SEFAZ-PB com impacto em pneus ou transporte foi identificada nas buscas da janela; as fontes oficiais da SEFAZ-PB não foram lidas diretamente. Segue valendo o registrado anteriormente (Portaria nº 00235/2026/SEFAZ - UFR/PB, vigente desde 01/12/2026). A CONFIRMAR em execução com acesso à fonte oficial.",
+      "fontes_verificadas": "Buscas na web (resultados como pistas) sobre CONFAZ, SECEX/Gecex, Inmetro, IBAMA/CONAMA, Receita Federal (IPI/TIPI), Imposto Seletivo, DF-e e SEFAZ do Nordeste/PB. Lidas: substituicaotributaria.com (COAD, 09/12/2026), reformatributaria.com (15/07/2026) e artigo do Machado Meyer sobre a MP 1.399/2026, todas fontes secundárias. NÃO acessadas: confaz.fazenda.gov.br, gov.br/mdic (Gecex, SECEX/DECOM), gov.br/inmetro, DOU, Planalto, portais nacionais de DF-e, SEFAZ das 27 UFs."
+    },
+    {
       "id": "REL-2026-12-11-NACIONAL",
       "radar": "Federal (Pneus)",
       "data_execucao": "2026-12-11",
